@@ -27,24 +27,20 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           demo: "https://saa-s-project-management-system-1vi.vercel.app",
         },
         {
-          name: "MindfulMe – AI Emotional Support Web App",
+          name: "Saudi Ramadan Spending – Data Analysis",
           description:
-            "A private, simple web app that gives teens and young adults emotional support through AI chat.",
+            "How Ramadan changes card spending in Saudi Arabia, by category and city, using six years of Saudi Central Bank data.",
           tech: [
-            "React",
-            "TypeScript",
-            "Tailwind CSS",
-            "Node.js",
-            "Express",
-            "Groq API",
-            "Vercel"
+            "SQL",
+            "Python",
+            "SQLite",
+            "Data Visualization",
           ],
           outcome:
-            "Real-time chat with several AI personalities, plus a journal, mood tracking and mini-games.",
-          image: "/images/screens/mindfulme.jpg",
-          github:
-            "https://github.com/ahmedprgice/Emotional-Support-project",
-          demo: "https://emotional-support-project.vercel.app/",
+            "A data cleaning and SQL analysis with an interactive dashboard. In an average Ramadan week, clothing spending rises 115%, restaurants fall 19%, and spending in Makkah rises 59%.",
+          image: "/images/screens/saudi-ramadan.jpg",
+          github: "https://github.com/ahmedprgice/saudi-ramadan-spending",
+          demo: "https://ahmedprgice.github.io/saudi-ramadan-spending/",
         },
         {
           name: "Ghurza – 3D Embroidery Storefront",
@@ -65,6 +61,26 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           image: "/images/screens/ghurza.jpg",
           github: "https://github.com/ahmedprgice/ghurza",
           demo: "https://ahmedprgice.github.io/ghurza/",
+        },
+        {
+          name: "MindfulMe – AI Emotional Support Web App",
+          description:
+            "A private, simple web app that gives teens and young adults emotional support through AI chat.",
+          tech: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Node.js",
+            "Express",
+            "Groq API",
+            "Vercel"
+          ],
+          outcome:
+            "Real-time chat with several AI personalities, plus a journal, mood tracking and mini-games.",
+          image: "/images/screens/mindfulme.jpg",
+          github:
+            "https://github.com/ahmedprgice/Emotional-Support-project",
+          demo: "https://emotional-support-project.vercel.app/",
         },
         {
           name: "Urban Sea Enviro – Multi-Division Business Website",
@@ -134,23 +150,20 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           demo: "https://saa-s-project-management-system-1vi.vercel.app",
         },
         {
-          name: "MindfulMe – منصة دعم عاطفي بالذكاء الاصطناعي",
+          name: "الإنفاق في رمضان بالسعودية – تحليل بيانات",
           description:
-            "تطبيق ويب يقدم الدعم العاطفي للمراهقين والشباب من خلال الذكاء الاصطناعي.",
+            "كيف يغيّر رمضان الإنفاق بالبطاقات في السعودية حسب الفئة والمدينة، باستخدام بيانات ست سنوات من البنك المركزي السعودي.",
           tech: [
-            "React",
-            "TypeScript",
-            "Vite",
-            "Tailwind CSS",
-            "Node.js",
-            "Express.js",
+            "SQL",
+            "Python",
+            "SQLite",
+            "تصور البيانات",
           ],
           outcome:
-            "محادثة مع عدة شخصيات ذكاء اصطناعي، مع يوميات وتتبع للمزاج.",
-          image: "/images/screens/mindfulme.jpg",
-          github:
-            "https://github.com/ahmedprgice/Emotional-Support-project",
-          demo: "https://emotional-support-project.vercel.app/",
+            "تنظيف للبيانات وتحليل بلغة SQL مع لوحة بيانات تفاعلية. في متوسط أسابيع رمضان يرتفع الإنفاق على الملابس 115%، وينخفض على المطاعم 19%، ويرتفع الإنفاق في مكة المكرمة 59%.",
+          image: "/images/screens/saudi-ramadan.jpg",
+          github: "https://github.com/ahmedprgice/saudi-ramadan-spending",
+          demo: "https://ahmedprgice.github.io/saudi-ramadan-spending/",
         },
         {
           name: "غُرزة – متجر تطريز ثلاثي الأبعاد",
@@ -171,6 +184,25 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           image: "/images/screens/ghurza.jpg",
           github: "https://github.com/ahmedprgice/ghurza",
           demo: "https://ahmedprgice.github.io/ghurza/",
+        },
+        {
+          name: "MindfulMe – منصة دعم عاطفي بالذكاء الاصطناعي",
+          description:
+            "تطبيق ويب يقدم الدعم العاطفي للمراهقين والشباب من خلال الذكاء الاصطناعي.",
+          tech: [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS",
+            "Node.js",
+            "Express.js",
+          ],
+          outcome:
+            "محادثة مع عدة شخصيات ذكاء اصطناعي، مع يوميات وتتبع للمزاج.",
+          image: "/images/screens/mindfulme.jpg",
+          github:
+            "https://github.com/ahmedprgice/Emotional-Support-project",
+          demo: "https://emotional-support-project.vercel.app/",
         },
         {
           name: "Urban Sea Enviro – موقع أعمال متعدد الأقسام",

@@ -138,7 +138,7 @@ main p { text-wrap: pretty; }
 
 /* ---------- projects */
 .shop__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(44px, 5vw, 76px) clamp(18px, 2.4vw, 36px); margin-top: clamp(36px, 4.4vw, 64px); align-items: start; }
-.item { grid-column: span 4; }
+.item { grid-column: span 6; }
 .item--1 { grid-column: span 7; } .item--2 { grid-column: span 5; } .item--3 { grid-column: 1 / -1; }
 .item__btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .item__art { display: block; overflow: hidden; border-radius: 10px; background: #0b0e16; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--rule); }
@@ -151,7 +151,7 @@ main p { text-wrap: pretty; }
 .item__name { display: block; margin-top: 18px; font-size: 1.3rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
 .item__sub { display: block; color: var(--ink-dim); }
 .item__tech { display: block; margin: 8px 0 4px; font: 450 .84rem/1.6 var(--code); color: var(--hue-ink); }
-@media (max-width: 819px) { .shop__grid { grid-template-columns: 1fr; } .shop__grid > .item { grid-column: auto; } .item--2 .item__art { aspect-ratio: 16 / 9; } }
+@media (max-width: 819px) { .shop__grid { grid-template-columns: 1fr; } .shop__grid > .item { grid-column: auto; } .item--2 .item__art { aspect-ratio: 16 / 9; } .item--2 .art { object-position: top; } }
 
 /* ---------- drawer */
 .drawer__veil { position: fixed; inset: 0; z-index: 60; background: rgb(8 10 17 / .55); animation: fade .3s; }
