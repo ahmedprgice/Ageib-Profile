@@ -20,8 +20,9 @@ export function dashboard() {
   const tex = new THREE.CanvasTexture(cv);
   tex.anisotropy = 8;
 
-  const skills = getSkills("en").flatMap((c) => c.skills).filter((s) => /Python|SQL|Pandas|Clean|Explor|Visual|Excel|Tableau/.test(s.name))
-    .sort((a, b) => b.level - a.level);
+  const [code, data] = getSkills("en");
+  const strongest = ["Python", ...data.strongest].filter((n) => n !== "Python" || code.strongest.includes(n));
+  const also = [...code.also.filter((n) => n === "SQL"), ...data.also];
   const count = new Map<string, number>();
   getProjects("en").forEach((p) => p.tech.forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
   const tools = [...count].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -42,21 +43,20 @@ export function dashboard() {
     g.fillStyle = "#0a0d15"; g.fillRect(0, 0, W, H);
     text("Ahmed Ageib, in data", 48, 58, 36, INK, 650);
 
-    panel(48, 104, 700, 658, "Data skills, self-rated out of 100");
-    skills.forEach((s, i) => {
-      const y = 208 + i * 68;
-      text(s.name, 336, y, 20, DIM, 450, "right");
-      bar(356, y, s.level * 3.1, 24);
-      text(String(s.level), 356 + s.level * 3.1 + 14, y, 20, INK, 600);
+    panel(48, 104, 700, 658, "Projects using each tool");
+    const unit = 330 / Math.max(...tools.map(([, n]) => n));
+    tools.forEach(([name, n], i) => {
+      const y = 222 + i * (500 / tools.length);
+      text(name, 316, y, 22, DIM, 450, "right");
+      bar(336, y, n * unit, 34);
+      text(String(n), 336 + n * unit + 14, y, 24, INK, 600);
     });
 
-    panel(772, 104, 620, 330, "Projects using each tool");
-    tools.forEach(([name, n], i) => {
-      const y = 194 + i * 48;
-      text(name, 1000, y, 19, DIM, 450, "right");
-      bar(1018, y, n * 100, 20);
-      text(String(n), 1018 + n * 100 + 12, y, 19, INK, 600);
-    });
+    panel(772, 104, 620, 330, "Data skills");
+    text("Strongest", 800, 190, 18, DIM, 450);
+    strongest.forEach((n, i) => text(n, 800, 230 + i * 42, 23, INK, 600));
+    text("Also work with", 1092, 190, 18, DIM, 450);
+    also.forEach((n, i) => text(n, 1092, 230 + i * 42, 19, INK, 450));
 
     panel(772, 458, 620, 304, "Roles over time");
     const now = new Date(), at = (y: number, m: number) => (y - 2024) * 12 + m - 1;

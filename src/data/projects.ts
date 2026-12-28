@@ -14,7 +14,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "NEXORA – Enterprise Workspace Suite",
           description:
-            "Designed and developed a modern project management and collaboration platform with task boards, real-time notes, chat, workspace organization, and team-based productivity tools.",
+            "A workspace where teams plan projects, share notes and chat in one place.",
           tech: [
             "Next.js",
             "React",
@@ -22,14 +22,14 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Task Management System",
           ],
           outcome:
-            "Built a complete collaborative workspace experience with board management, grouped tasks, status tracking, and scalable dashboard architecture.",
+            "Task boards with grouped tasks and status tracking, real-time notes, team chat and a dashboard.",
           image: "/images/screens/nexora.jpg",
           demo: "https://saa-s-project-management-system-1vi.vercel.app",
         },
         {
           name: "MindfulMe – AI Emotional Support Web App",
           description:
-            "Built a full-stack AI emotional support platform for teens and young adults featuring AI personalities, journaling, mood tracking, mini-games, and a private, minimal interface.",
+            "A private, simple web app that gives teens and young adults emotional support through AI chat.",
           tech: [
             "React",
             "TypeScript",
@@ -40,7 +40,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Vercel"
           ],
           outcome:
-            "Production-ready full-stack AI application with real-time chat integration and scalable architecture.",
+            "Real-time chat with several AI personalities, plus a journal, mood tracking and mini-games.",
           image: "/images/screens/mindfulme.jpg",
           github:
             "https://github.com/ahmedprgice/Emotional-Support-project",
@@ -69,7 +69,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "Urban Sea Enviro – Multi-Division Business Website",
           description:
-            "Designed the full UX strategy and architecture for a multi-division corporate website covering cleaning services, franchise onboarding and online booking.",
+            "A company website that brings cleaning services, franchise onboarding and online booking together.",
           tech: [
             "PHP",
             "Responsive Design",
@@ -77,14 +77,14 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Booking System",
           ],
           outcome:
-            "Complete website strategy & development roadmap (8-week plan)",
+            "The full UX strategy and site structure, with an 8-week development plan.",
           image: "/images/screens/urban.jpg",
           demo: "https://urbanseaenviro.org/",
         },
         {
           name: "Ageib Portfolio – Developer Personal Website",
           description:
-            "Developed a modern, fully responsive developer portfolio using React and TypeScript with scalable architecture and CI/CD deployment.",
+            "This website: my work, skills and experience in one place, in English and Arabic.",
           tech: [
             "React",
             "TypeScript",
@@ -94,7 +94,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Vercel Deployment",
           ],
           outcome:
-            "Production-ready portfolio with clean UI system and scalable structure.",
+            "A responsive React and TypeScript site with a 3D laptop, deployed automatically from GitHub.",
           image: "/images/screens/portfolio.jpg",
           github:
             "https://github.com/ahmedprgice/Ageib-Profile",
@@ -103,7 +103,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "Snake Game in C++",
           description:
-            "A console-based Snake game built in C++ featuring snake movement, fruit collection, score tracking, tail growth, and collision detection with colored console output.",
+            "The classic Snake game, played in the Windows console.",
           tech: [
             "C++",
             "OOP Concepts",
@@ -111,7 +111,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Windows API"
           ],
           outcome:
-            "Fully functional console-based Snake Game with dynamic gameplay and score system.",
+            "Movement, fruit, score tracking, tail growth and collision detection, drawn in color.",
           image: "/images/snake.png",
           github:
             "https://github.com/ahmedprgice/Snake-game",
@@ -121,7 +121,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "NEXORA – منصة إدارة العمل المؤسسي",
           description:
-            "تم تصميم وتطوير منصة حديثة لإدارة المشاريع والتعاون بين الفرق، تضم لوحات للمهام، ملاحظات فورية، دردشة، تنظيم مساحات العمل، وأدوات إنتاجية مخصصة للفرق.",
+            "مساحة عمل تخطط فيها الفرق لمشاريعها وتتبادل الملاحظات والدردشة في مكان واحد.",
           tech: [
             "Next.js",
             "React",
@@ -129,14 +129,14 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "نظام إدارة المهام",
           ],
           outcome:
-            "تطوير تجربة عمل تعاونية متكاملة تشمل إدارة اللوحات، تجميع المهام، تتبع الحالات، وبنية لوحة تحكم قابلة للتوسع.",
+            "لوحات مهام مع تجميع المهام وتتبع حالتها، وملاحظات فورية، ودردشة للفريق، ولوحة تحكم.",
           image: "/images/screens/nexora.jpg",
           demo: "https://saa-s-project-management-system-1vi.vercel.app",
         },
         {
           name: "MindfulMe – منصة دعم عاطفي بالذكاء الاصطناعي",
           description:
-            "تطوير منصة متكاملة تعتمد على الذكاء الاصطناعي للدعم العاطفي للمراهقين والشباب، تتضمن شخصيات ذكاء اصطناعي متعددة ونظام يوميات وتتبع المزاج.",
+            "تطبيق ويب يقدم الدعم العاطفي للمراهقين والشباب من خلال الذكاء الاصطناعي.",
           tech: [
             "React",
             "TypeScript",
@@ -146,7 +146,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Express.js",
           ],
           outcome:
-            "تطبيق متكامل جاهز للإنتاج مع بنية قابلة للتوسع.",
+            "محادثة مع عدة شخصيات ذكاء اصطناعي، مع يوميات وتتبع للمزاج.",
           image: "/images/screens/mindfulme.jpg",
           github:
             "https://github.com/ahmedprgice/Emotional-Support-project",
@@ -175,7 +175,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "Urban Sea Enviro – موقع أعمال متعدد الأقسام",
           description:
-            "تصميم استراتيجية تجربة المستخدم وهيكلة موقع شركة متعددة الخدمات تشمل الحجز والتجارة الإلكترونية.",
+            "موقع لشركة متعددة الخدمات يجمع خدماتها والحجز عبر الإنترنت.",
           tech: [
             "PHP",
             "تصميم متجاوب",
@@ -183,14 +183,14 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "نظام حجز",
           ],
           outcome:
-            "خطة تطوير متكاملة لمدة ٨ أسابيع.",
+            "استراتيجية تجربة المستخدم وهيكلة الموقع، مع خطة تطوير لمدة ٨ أسابيع.",
           image: "/images/screens/urban.jpg",
           demo: "https://urbanseaenviro.org/",
         },
         {
           name: "Ageib Portfolio – الموقع الشخصي",
           description:
-            "تطوير موقع شخصي احترافي باستخدام React و TypeScript مع بنية قابلة للتوسع ونشر عبر Vercel.",
+            "هذا الموقع: أعمالي ومهاراتي وخبراتي في مكان واحد، بالعربية والإنجليزية.",
           tech: [
             "React",
             "TypeScript",
@@ -198,7 +198,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Tailwind CSS",
           ],
           outcome:
-            "موقع شخصي احترافي جاهز للإنتاج.",
+            "موقع متجاوب باستخدام React و TypeScript مع حاسوب محمول ثلاثي الأبعاد، يُنشر عبر Vercel.",
           image: "/images/screens/portfolio.jpg",
           github:
             "https://github.com/ahmedprgice/Ageib-Profile",
@@ -207,7 +207,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
         {
           name: "لعبة الثعبان بلغة ++C",
           description:
-            "لعبة الثعبان الكلاسيكية تعمل عبر سطر الأوامر (Console) ومطورة بلغة ++C باستخدام المكتبات <iostream> و <conio.h> و <windows.h>.",
+            "لعبة الثعبان الكلاسيكية تعمل عبر سطر الأوامر.",
           tech: [
             "++C",
             "مفاهيم البرمجة كائنية التوجه (OOP)",
@@ -215,7 +215,7 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
             "Windows API"
           ],
           outcome:
-            "لعبة ثعبان متكاملة تعمل عبر الطرفية مع نظام نقاط وتفاعل ديناميكي أثناء اللعب.",
+            "حركة الثعبان ونظام النقاط والتفاعل أثناء اللعب، بلغة ++C.",
           image: "/images/snake.png",
           github:
             "https://github.com/ahmedprgice/Snake-game",
