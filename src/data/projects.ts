@@ -47,6 +47,26 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           demo: "https://emotional-support-project.vercel.app/",
         },
         {
+          name: "Ghurza – 3D Embroidery Storefront",
+          description:
+            "A bilingual Arabic and English demo shop for Palestinian embroidery. A 3D olive tree made of about 38,000 cross-stitches comes apart as you scroll, and the same stitches become a bag. Visitors can search 12 products, design their own embroidery with motifs and a stitched name, and go through a full cart and checkout.",
+          tech: [
+            "JavaScript",
+            "WebGL2",
+            "GLSL",
+            "HTML & CSS",
+            "Canvas",
+            "Arabic RTL",
+            "GitHub Pages",
+            "AI-assisted development",
+          ],
+          outcome:
+            "A complete, responsive storefront with no frameworks or libraries, live on GitHub Pages. Orders are a demo and stay in the visitor's browser.",
+          image: "/images/screens/ghurza.jpg",
+          github: "https://github.com/ahmedprgice/ghurza",
+          demo: "https://ahmedprgice.github.io/ghurza/",
+        },
+        {
           name: "Urban Sea Enviro – Multi-Division Business Website",
           description:
             "Designed the full UX strategy and architecture for a multi-division corporate website covering cleaning services, franchise onboarding and online booking.",
@@ -131,6 +151,26 @@ export const getProjects = (language: "en" | "ar"): Project[] =>
           github:
             "https://github.com/ahmedprgice/Emotional-Support-project",
           demo: "https://emotional-support-project.vercel.app/",
+        },
+        {
+          name: "غُرزة – متجر تطريز ثلاثي الأبعاد",
+          description:
+            "متجر تجريبي للتطريز الفلسطيني بالعربية والإنجليزية. شجرة زيتون ثلاثية الأبعاد من نحو 38 ألف غرزة تتفكك أثناء التمرير، ثم تتحول الغرز نفسها إلى حقيبة. يمكن للزائر البحث بين 12 منتجًا، وتصميم تطريزه الخاص بزخارف واسم مطرّز، وإتمام السلة والطلب.",
+          tech: [
+            "JavaScript",
+            "WebGL2",
+            "GLSL",
+            "HTML & CSS",
+            "Canvas",
+            "دعم العربية RTL",
+            "GitHub Pages",
+            "تطوير بمساعدة الذكاء الاصطناعي",
+          ],
+          outcome:
+            "متجر متكامل ومتجاوب بدون أي إطار عمل أو مكتبات، منشور على GitHub Pages. الطلبات تجريبية وتبقى في متصفح الزائر.",
+          image: "/images/screens/ghurza.jpg",
+          github: "https://github.com/ahmedprgice/ghurza",
+          demo: "https://ahmedprgice.github.io/ghurza/",
         },
         {
           name: "Urban Sea Enviro – موقع أعمال متعدد الأقسام",

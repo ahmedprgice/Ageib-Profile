@@ -139,10 +139,11 @@ main p { text-wrap: pretty; }
 /* ---------- projects */
 .shop__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(44px, 5vw, 76px) clamp(18px, 2.4vw, 36px); margin-top: clamp(36px, 4.4vw, 64px); align-items: start; }
 .item { grid-column: span 4; }
-.item--1 { grid-column: span 7; } .item--2 { grid-column: span 5; }
+.item--1 { grid-column: span 7; } .item--2 { grid-column: span 5; } .item--3 { grid-column: 1 / -1; }
 .item__btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .item__art { display: block; overflow: hidden; border-radius: 10px; background: #0b0e16; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--rule); }
 .item--2 .item__art { aspect-ratio: 1.253; }
+.item--3 .item__art { aspect-ratio: 2; }
 .art { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: scale .7s cubic-bezier(.2,.7,.2,1); }
 .item--2 .art { object-position: center; }
 .snake { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -163,6 +164,7 @@ main p { text-wrap: pretty; }
 .drawer__body p { margin: 0; color: var(--ink-dim); }
 .drawer__body h3 { margin: 22px 0 4px; font-size: 1rem; font-weight: 600; }
 .drawer__art { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--deep); margin-bottom: 20px; }
+.drawer__art .art[src*="ghurza"] { object-position: 80% top; }
 .drawer__body .drawer__sub { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
 .drawer__foot { padding: 18px 28px 22px; border-top: 1px solid var(--rule); display: grid; justify-items: center; gap: 6px; }
 @keyframes fade { from { opacity: 0; } }
