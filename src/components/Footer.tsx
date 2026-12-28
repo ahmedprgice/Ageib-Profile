@@ -1,26 +1,15 @@
-import { Heart, Terminal } from 'lucide-react';
+import { useLanguage } from "../context/LanguageContext";
 
 export function Footer() {
+  const { language } = useLanguage();
+  const en = language === "en";
   return (
-    <footer className="py-12 px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Terminal className="h-4 w-4 text-primary" />
-            <span className="font-mono text-sm">Built with React + Tailwind</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="text-sm">Designed & Developed by Ageib </span>
-        
-            <span className="text-sm"></span>
-          </div>
-
-          <div className="font-mono text-sm text-muted-foreground">
-            © 2026 All rights reserved
-          </div>
-        </div>
-      </div>
+    <footer className="end" data-tone="dark">
+      <p className="end__name">Ahmed Ageib</p>
+      <p className="end__role">{en ? "Software Engineer & Data Analyst" : "مهندس برمجيات ومحلل بيانات"}</p>
+      <p className="end__small">
+        {en ? "Designed and developed by Ageib. © 2026 All rights reserved." : "تصميم وتطوير أحمد. © ٢٠٢٦ جميع الحقوق محفوظة."}
+      </p>
     </footer>
   );
 }

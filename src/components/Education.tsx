@@ -1,5 +1,4 @@
-import { GraduationCap, Award, CheckCircle2, ExternalLink } from "lucide-react";
-import { motion } from "motion/react";
+import { Reveal } from "./Reveal";
 import { useLanguage } from "../context/LanguageContext";
 
 export function Education() {
@@ -127,134 +126,39 @@ export function Education() {
 
       ];
 
+  const en = language === "en";
+
   return (
-    <section id="education" className="py-16 sm:py-20 md:py-24 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-
-        {/* Animated Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-block">
-            <h2 className="text-3xl md:text-5xl font-mono tracking-wide leading-tight">
-              <span className="text-primary">
-                {language === "en" ? "05." : "٠٥."}
-              </span>{" "}
-              <span className="text-foreground">
-                {language === "en"
-                  ? "Education & Certifications"
-                  : "التعليم والشهادات"}
-              </span>
-            </h2>
-
-            <div className="mt-4 mb-6 h-px w-full bg-gradient-to-r from-cyan-400 to-blue-500" />
-          </div>
-        </motion.div>
-
-        {/* EDUCATION */}
-        <div className="mb-16">
-          <h3 className="text-2xl mb-6 flex items-center gap-2">
-            <GraduationCap className="h-6 w-6 text-accent" />
-            {language === "en" ? "Education" : "التعليم"}
-          </h3>
-
-          {education.map((edu, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.15 }}
-              className="bg-card border border-border rounded-xl p-8"
-            >
-              <h4 className="text-2xl mb-2">{edu.degree}</h4>
-              <p className="text-lg text-primary">{edu.institution}</p>
-              <p className="text-sm text-accent font-mono">
-                {edu.specialization}
-              </p>
-
-              <div className="flex gap-6 mt-3 text-sm">
-                <span className="text-muted-foreground font-mono">
-                  {edu.period}
-                </span>
-                <span className="text-accent font-medium">{edu.gpa}</span>
-              </div>
-
-              <p className="mt-4 text-muted-foreground">
-                {edu.description}
-              </p>
-
-              <div className="mt-4 space-y-2">
-                {edu.highlights.map((highlight, i) => (
-                  <div key={i} className="flex gap-2 items-start">
-                    <CheckCircle2 className="w-4 h-4 text-primary mt-1" />
-                    <span>{highlight}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+    <section id="education" className="sec paper paper--deep" data-tone="light">
+      <div className="wrap edu">
+        <div className="edu__main">
+          {education.map((e) => (
+            <Reveal key={e.degree}>
+              <h2 className="title">{e.degree}</h2>
+              <p className="edu__at">{e.institution}{e.specialization && (en ? `, ${e.specialization}` : `، ${e.specialization}`)}</p>
+              <p>{e.description}</p>
+              <p className="edu__facts"><span>{e.period}</span><span>{en ? "GPA" : "المعدل"} {e.gpa}</span></p>
+            </Reveal>
           ))}
         </div>
-
-        {/* CERTIFICATIONS */}
         <div>
-          <h3 className="text-2xl mb-6 flex items-center gap-2">
-            <Award className="h-6 w-6 text-accent" />
-            {language === "en"
-              ? "Professional Certifications & Recommendations Letters"
-              : "الشهادات المهنية"}
-          </h3>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                whileHover={{ y: -6 }}
-                className="bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-all"
-              >
-                <div className="flex items-start gap-3 mb-3">
-                  <div className="p-2 rounded-lg bg-accent/10 text-accent">
-                    <Award className="w-5 h-5" />
-                  </div>
-
-                  <div className="flex-1">
-                    <h4 className="font-medium">{cert.name}</h4>
-                    <p className="text-sm text-primary">{cert.issuer}</p>
-                  </div>
+          <h3 className="edu__head">{en ? "Awards and certificates" : "الجوائز والشهادات"}</h3>
+          <ul className="certs">
+            {certifications.map((c) => (
+              <li key={c.name}>
+                <div>
+                  <p className="certs__name">{c.name}</p>
+                  <p className="certs__by">{c.issuer}, {c.date}</p>
                 </div>
-
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50">
-                  <div className="text-xs text-muted-foreground font-mono">
-                    {cert.date}
-                  </div>
-
-                  {cert.link && (
-                    <a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-xs text-accent hover:text-primary transition-colors"
-                    >
-                      {language === "en"
-                        ? "View Certificate"
-                        : "عرض الشهادة"}
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
+                {c.link && (
+                  <a className="link" href={c.link} target="_blank" rel="noopener noreferrer" aria-label={`${en ? "View certificate" : "عرض الشهادة"}: ${c.name}`}>
+                    {en ? "View" : "عرض"}
+                  </a>
+                )}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-
       </div>
     </section>
   );

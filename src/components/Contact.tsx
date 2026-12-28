@@ -1,12 +1,16 @@
-import { useState } from "react";
-import { Mail, Github, Linkedin, Send, Phone } from "lucide-react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { toast } from "sonner";
+import { useRef, useState } from "react";
+import { Mail, Github, Linkedin, Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 import emailjs from "@emailjs/browser";
+
+const EMAIL = "ahmedageibemail01@gmail.com";
+
+/** A string in the editor panel that mirrors a form field */
+function Typed({ v, hint }: { v: string; hint: string }) {
+  const text = v.replace(/\s+/g, " ").slice(0, 160);
+  return <i className={text ? "" : "is-hint"}>"<bdi>{text || hint}</bdi>"</i>;
+}
 
 export function Contact() {
   const { language } = useLanguage();
@@ -17,40 +21,42 @@ export function Contact() {
     message: "",
   });
 
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const sending = status === "sending";
+  const busy = useRef(false); // set at once, so a double-click can't send twice
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    if (busy.current) return;
+    busy.current = true;
+    setStatus("sending");
+    let timer: number | undefined;
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
+      const { VITE_EMAILJS_SERVICE_ID: service, VITE_EMAILJS_TEMPLATE_ID: template, VITE_EMAILJS_PUBLIC_KEY: key } = import.meta.env;
+      if (!service || !template || !key) throw new Error("EmailJS keys are missing, see .env.example");
+      const giveUp = new Promise<never>((_, no) => { timer = window.setTimeout(() => no(new Error("EmailJS timed out")), 20000); });
+      await Promise.race([
+        emailjs.send(service, template, {
           from_name: formData.name,
           from_email: formData.email,
+          reply_to: formData.email,
           message: formData.message,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
-
-      toast.success(
-        language === "en"
-          ? "Message sent successfully!"
-          : "تم إرسال الرسالة بنجاح!"
-      );
-
+        }, key),
+        giveUp,
+      ]);
       setFormData({ name: "", email: "", message: "" });
-
+      setStatus("sent");
     } catch (error) {
-      toast.error(
-        language === "en"
-          ? "Something went wrong. Try again."
-          : "حدث خطأ، حاول مرة أخرى."
-      );
+      console.error("Contact form:", error);
+      setStatus("failed");
+    } finally {
+      clearTimeout(timer);
+      busy.current = false;
     }
   };
 
-
+  /** The visitor's own email app, with what they already typed */
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(`Message from ${formData.name}`)}&body=${encodeURIComponent(formData.message)}`;
 
   const socialLinks =
     language === "en"
@@ -58,8 +64,8 @@ export function Contact() {
         {
           name: "Email",
           icon: Mail,
-          url: "mailto:ahmedageibemail01@gmail.com",
-          handle: "ahmedageibemail01@gmail.com",
+          url: `mailto:${EMAIL}`,
+          handle: EMAIL,
         },
         {
           name: "Phone",
@@ -84,8 +90,8 @@ export function Contact() {
         {
           name: "البريد الإلكتروني",
           icon: Mail,
-          url: "mailto:ahmedageibemail01@gmail.com",
-          handle: "ahmedageibemail01@gmail.com",
+          url: `mailto:${EMAIL}`,
+          handle: EMAIL,
         },
         {
           name: "جيت هاب",
@@ -101,139 +107,69 @@ export function Contact() {
         },
       ];
 
+  const en = language === "en";
+  const field = (k: keyof typeof formData) => ({
+    id: `contact-${k}`,
+    name: k,
+    value: formData[k],
+    required: true,
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setFormData({ ...formData, [k]: e.target.value }),
+  });
+
   return (
-    <section id="contact" className="py-24 px-6 bg-card/30">
-      <div className="max-w-4xl mx-auto">
-
-        {/* Title */}
-        <div className="text-center mb-20">
-          <div className="inline-block">
-            <h2 className="text-3xl md:text-5xl font-mono tracking-wide leading-tight">
-              <span className="text-primary">
-                {language === "en" ? "07." : "٠٦."}
-              </span>{" "}
-              <span className="text-foreground">
-                {language === "en" ? "Get In Touch" : "تواصل معي"}
-              </span>
-            </h2>
-
-            <div className="mt-4 mb-6 h-px w-full bg-gradient-to-r from-cyan-400 to-blue-500" />
+    <section id="contact" className="contact" data-tone="dark">
+      <div className="contact__side" aria-hidden="true">
+        <pre className="editor" dir="ltr">
+          <span className="editor__bar">message.ts</span>
+          <code>
+            <b>import</b> {"{ ahmed }"} <b>from</b> <i>"./team"</i>;{"\n\n"}
+            <b>const</b> message = {"{"}{"\n"}
+            {"  "}from: <Typed v={formData.name} hint="your name" />,{"\n"}
+            {"  "}email: <Typed v={formData.email} hint="you@company.com" />,{"\n"}
+            {"  "}text: <Typed v={formData.message} hint="what are we building?" />,{"\n"}
+            {"};\n\n"}
+            <b>await</b> ahmed.send(message);
+          </code>
+        </pre>
+      </div>
+      <div className="contact__form">
+        <h2 className="title">{en ? "Let’s build something" : "لنبنِ شيئاً معاً"}</h2>
+        <p>
+          {en
+            ? "I'm open to new opportunities and interesting projects. If you have a question or want to collaborate, write to me."
+            : "أنا منفتح حالياً لفرص جديدة ومشاريع مميزة. إن كان لديك سؤال أو رغبة في التعاون، راسلني."}
+        </p>
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="contact-name">{en ? "Name" : "الاسم"}</label>
+          <input type="text" autoComplete="name" {...field("name")} />
+          <label htmlFor="contact-email">{en ? "Email" : "البريد الإلكتروني"}</label>
+          <input type="email" autoComplete="email" dir="ltr" {...field("email")} />
+          <label htmlFor="contact-message">{en ? "Message" : "الرسالة"}</label>
+          <textarea rows={4} {...field("message")} />
+          <button type="submit" className="btn btn--wide" disabled={sending}>
+            {sending ? (en ? "Sending…" : "جارٍ الإرسال…") : en ? "Send message" : "إرسال الرسالة"}
+          </button>
+          <div role="status">
+            {status === "sent" && (
+              <p className="form__note form__note--ok">{en ? "Message sent. I’ll reply by email." : "تم إرسال رسالتك. سأرد عليك عبر البريد الإلكتروني."}</p>
+            )}
+            {status === "failed" && (
+              <p className="form__note form__note--bad">
+                {en ? "Your message couldn’t be sent from here. " : "تعذّر إرسال رسالتك من هنا. "}
+                <a href={mailto}>{en ? "Send it from your email app" : "أرسلها من تطبيق بريدك"}</a>
+                {en ? ", your text is already filled in." : "، ونص رسالتك جاهز فيه."}
+              </p>
+            )}
           </div>
-        </div>
-
-        {/* Intro Text */}
-        <div className="text-center mb-12">
-          <p className="text-xl text-foreground/80 mb-4">
-            {language === "en"
-              ? "I'm currently open to new opportunities and interesting projects."
-              : "أنا منفتح حالياً لفرص جديدة ومشاريع مميزة."}
-          </p>
-
-          <p className="text-lg text-muted-foreground">
-            {language === "en"
-              ? "Whether you have a question, want to collaborate, or just want to say hi, feel free to reach out!"
-              : "سواء كان لديك سؤال، ترغب في التعاون، أو فقط تريد إلقاء التحية، لا تتردد في التواصل!"}
-          </p>
-        </div>
-
-        {/* Social Links */}
-        <div className="flex justify-center mb-12">
-<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full">            {socialLinks.map((social, index) => (
-              <a
-                key={index}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-3 p-6 bg-card border border-border rounded-lg hover:border-primary/50 transition-all group"
-              >
-                <social.icon className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
-                <div className="text-center">
-                  <p className="font-mono text-sm text-muted-foreground">
-                    {social.name}
-                  </p>
-                  <p className="text-xs text-foreground/60 mt-1">
-                    {social.handle}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Contact Form */}
-        <div className="bg-background border border-primary/20 rounded-lg p-8">
-          <h3 className="text-2xl mb-6 text-center">
-            {language === "en" ? "Send a Message" : "إرسال رسالة"}
-          </h3>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-
-            {/* Name */}
-            <div>
-              <label className="block mb-2 text-sm text-muted-foreground">
-                {language === "en" ? "Name" : "الاسم"}
-              </label>
-              <Input
-                type="text"
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                placeholder={
-                  language === "en" ? "Your name" : "اكتب اسمك"
-                }
-                required
-              />
-            </div>
-
-            {/* Email */}
-            <div>
-              <label className="block mb-2 text-sm text-muted-foreground">
-                {language === "en" ? "Email" : "البريد الإلكتروني"}
-              </label>
-              <Input
-                type="email"
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                placeholder={
-                  language === "en"
-                    ? "your.email@example.com"
-                    : "example@email.com"
-                }
-                required
-              />
-            </div>
-
-            {/* Message */}
-            <div>
-              <label className="block mb-2 text-sm text-muted-foreground">
-                {language === "en" ? "Message" : "الرسالة"}
-              </label>
-              <Textarea
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                placeholder={
-                  language === "en"
-                    ? "Your message..."
-                    : "اكتب رسالتك هنا..."
-                }
-                rows={6}
-                required
-              />
-            </div>
-
-            {/* Button */}
-            <Button type="submit" size="lg" className="w-full group">
-              <Send className="mr-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              {language === "en" ? "Send Message" : "إرسال الرسالة"}
-            </Button>
-
-          </form>
-        </div>
+        </form>
+        <ul className="contact__links">
+          {socialLinks.map((s) => (
+            <li key={s.name}>
+              <span>{s.name}</span>
+              <a className="link" href={s.url} target="_blank" rel="noopener noreferrer" dir="ltr">{s.handle}</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

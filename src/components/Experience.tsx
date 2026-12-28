@@ -1,6 +1,7 @@
-import { Briefcase, GraduationCap } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
+import { Reveal } from "./Reveal";
 
 export function Experience() {
   const { language } = useLanguage();
@@ -125,85 +126,28 @@ export function Experience() {
           },
         ];
 
+  const en = language === "en";
+  const list = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.7", "end 0.7"] });
+
   return (
-    <section id="experience" className="py-24 px-6 bg-card/30">
-      <div className="max-w-6xl mx-auto">
-
-        {/* Animated Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-block">
-            <h2 className="text-3xl md:text-5xl font-mono tracking-wide leading-tight">
-              <span className="text-primary">
-                {language === "en" ? "04." : "٠٤."}
-              </span>{" "}
-              <span className="text-foreground">
-                {language === "en" ? "Experience" : "الخبرات"}
-              </span>
-            </h2>
-            <div className="mt-4 mb-6 h-px w-full bg-gradient-to-r from-cyan-400 to-blue-500" />
-          </div>
-        </motion.div>
-
-        <div className="relative">
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-accent to-primary" />
-
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
-                className={`relative flex items-start gap-8 ${
-                  index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background ring-4 ring-primary/20" />
-
-                <div className="flex-1 ml-20 md:ml-0">
-                  <div className="flex items-center gap-2 mb-2">
-                    {exp.type === "work" ? (
-                      <Briefcase className="h-5 w-5 text-primary" />
-                    ) : (
-                      <GraduationCap className="h-5 w-5 text-accent" />
-                    )}
-                    <span className="font-mono text-sm text-muted-foreground">
-                      {exp.period}
-                    </span>
-                  </div>
-
-                  <div className="bg-card border border-border rounded-lg p-6 hover:border-primary/30 transition-all">
-                    <h3 className="text-2xl mb-1">{exp.role}</h3>
-                    <p className="text-primary mb-4">{exp.company}</p>
-                    <p className="text-muted-foreground mb-4">
-                      {exp.description}
-                    </p>
-
-                    <ul className="space-y-2">
-                      {exp.achievements.map((achievement, i) => (
-                        <li
-                          key={i}
-                          className="text-sm text-foreground/80 flex items-start gap-2"
-                        >
-                          <span className="text-accent mt-1">▹</span>
-                          <span>{achievement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="hidden md:block flex-1" />
-              </motion.div>
-            ))}
-          </div>
+    <section id="experience" className="sec paper" data-tone="light">
+      <div className="wrap">
+        <Reveal><h2 className="title">{en ? "Experience" : "الخبرات"}</h2></Reveal>
+        <div className="jobs" ref={list}>
+          <motion.span className="jobs__line" style={{ scaleY: still ? 1 : scrollYProgress }} aria-hidden="true" />
+          {experiences.map((x) => (
+            <Reveal key={x.role + x.period} className="job">
+              <p className="job__when">{x.period}</p>
+              <div>
+                <h3>{x.role}</h3>
+                <p className="job__co">{x.company}</p>
+                <p>{x.description}</p>
+                <ul className="points">{x.achievements.map((a) => <li key={a}>{a}</li>)}</ul>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

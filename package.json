@@ -4,6 +4,8 @@
       "private": true,
       "dependencies": {
             "@emailjs/browser": "^4.4.1",
+            "@fontsource-variable/alexandria": "^6.0.1",
+            "@fontsource-variable/jetbrains-mono": "^6.0.1",
             "@radix-ui/react-accordion": "^1.2.3",
             "@radix-ui/react-alert-dialog": "^1.1.6",
             "@radix-ui/react-aspect-ratio": "^1.1.2",
@@ -48,6 +50,7 @@
             "recharts": "^2.15.2",
             "sonner": "^2.0.3",
             "tailwind-merge": "*",
+            "three": "^0.188.0",
             "vaul": "^1.1.2"
       },
       "devDependencies": {
