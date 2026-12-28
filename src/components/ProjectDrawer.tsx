@@ -23,7 +23,7 @@ export function ProjectDrawer({ project, onClose }: { project: Project | null; o
                 <div className="drawer__art"><ProjectArt project={project} /></div>
                 {subtitle && <p className="drawer__sub">{subtitle}</p>}
                 <p>{project.description}</p>
-                <h3>{en ? "Outcome" : "النتيجة"}</h3>
+                <h3>{en ? "What I built" : "ما الذي بنيته"}</h3>
                 <p>{project.outcome}</p>
                 <h3>{en ? "Built with" : "بُني باستخدام"}</h3>
                 <p className="tags">{project.tech.map((t) => <i key={t}>{t}</i>)}</p>

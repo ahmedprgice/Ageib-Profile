@@ -181,11 +181,9 @@ main p { text-wrap: pretty; }
 .about__list dd { margin: 2px 0 0; color: var(--chalk-dim); }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 5vw, 80px); margin-top: clamp(40px, 5vw, 72px); }
 .skills h3 { margin: 0 0 22px; font-size: 1.22rem; font-weight: 600; }
-.skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-.skills li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: .95rem; }
-.skill__pct { color: var(--chalk-dim); font: 450 .86rem var(--code); }
-.skill__bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; overflow: hidden; background: rgb(234 240 251 / .13); }
-.skill__bar > span { display: block; height: 100%; background: var(--hue); }
+.skills__label { margin: 0 0 10px; color: var(--chalk-dim); font-size: .9rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 1rem; }
+.skills .skills__top { margin-bottom: 28px; font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
 
 /* ---------- experience */
 .jobs { position: relative; margin-top: clamp(40px, 5vw, 72px); display: grid; gap: clamp(56px, 7vw, 104px); }
@@ -204,7 +202,7 @@ main p { text-wrap: pretty; }
 .points li { position: relative; padding-inline-start: 28px; }
 .points li::before { content: "+"; position: absolute; inset-inline-start: 0; font: 600 1rem/1.65 var(--code); color: var(--hue-ink); }
 
-[lang="ar"] :is(.job__when, .item__tech, .skill__pct) { font-family: inherit; }
+[lang="ar"] :is(.job__when, .item__tech) { font-family: inherit; }
 
 /* ---------- education */
 .edu { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(48px, 8vw, 130px); }
