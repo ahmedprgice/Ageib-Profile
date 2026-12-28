@@ -1,169 +1,73 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "./ui/button";
 import { useLanguage } from "../context/LanguageContext";
+
+const LINKS = [
+  ["projects", "Projects", "المشاريع"],
+  ["skills", "Skills", "المهارات"],
+  ["experience", "Experience", "الخبرات"],
+  ["about", "About", "نبذة"],
+  ["education", "Education", "التعليم"],
+  ["recommendations", "Recommendations", "التوصيات"],
+] as const;
 
 export function Navigation() {
   const { language, toggleLanguage } = useLanguage();
+  const en = language === "en";
+  const [tone, setTone] = useState("dark");
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  // The bar takes its ink from whichever section is beneath it
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-tone]")) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 36 && r.bottom > 36) {
+          setTone(el.dataset.tone!);
+          setSolid(el.id !== "top");
+          break;
+        }
+      }
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
+    addEventListener("scroll", ask, { passive: true });
+    const watch = new MutationObserver(ask);
+    const top = document.getElementById("top");
+    if (top) watch.observe(top, { attributes: true, attributeFilter: ["data-tone"] });
+    return () => { removeEventListener("scroll", ask); watch.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
-  const navItems =
-    language === "en"
-      ? [
-        { name: "About", href: "#about" },
-        { name: "Skills", href: "#skills" },
-        { name: "Projects", href: "#projects" },
-        { name: "Experience", href: "#experience" },
-        { name: "Publications", href: "#publications" },
-        { name: "Recommendations", href: "#recommendations" },
-        { name: "Contact", href: "#contact" },
-      ]
-      : [
-        { name: "نبذة", href: "#about" },
-        { name: "المهارات", href: "#skills" },
-        { name: "المشاريع", href: "#projects" },
-        { name: "الخبرات", href: "#experience" },
-        { name: "الأبحاث", href: "#publications" },
-        { name: "التوصيات", href: "#recommendations" },
-        { name: "تواصل", href: "#contact" },
-      ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
-    setIsMobileMenuOpen(false);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-lg"
-          : "bg-transparent"
-        }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-
-          {/* Logo */}
-          <a
-            href="#"
-            className="text-2xl font-mono group"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            <span className="text-primary group-hover:text-accent transition-colors">
-              {"<"}
-            </span>
-            <span className="group-hover:text-primary transition-colors">
-              AGEIB
-            </span>
-            <span className="text-primary group-hover:text-accent transition-colors">
-              {"/>"}
-            </span>
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item, index) => (
-              <a
-                key={index}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors group"
-              >
-                <span className="text-primary">
-                  {language === "en"
-                    ? `0${index + 1}.`
-                    : `٠${index + 1}.`}
-                </span>{" "}
-                <span className="group-hover:underline underline-offset-4">
-                  {item.name}
-                </span>
-              </a>
-            ))}
-
-            {/* 🌍 Language Toggle (Desktop) */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={toggleLanguage}
-              className="border-primary/30"
-            >
-              {language === "en" ? "AR" : "EN"}
-            </Button>
-          </div>
-
-          {/* Mobile Right Controls */}
-          <div className="flex items-center gap-2 md:hidden">
-
-            {/* 🌍 Language Toggle (Mobile - OUTSIDE hamburger) */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={toggleLanguage}
-              className="border-primary/30"
-            >
-              {language === "en" ? "AR" : "EN"}
-            </Button>
-
-            {/* Hamburger */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
-          </div>
-
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              {navItems.map((item, index) => (
-                <a
-                  key={index}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <span className="text-primary">
-                    {language === "en"
-                      ? `0${index + 1}.`
-                      : `٠${index + 1}.`}
-                  </span>{" "}
-                  {item.name}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+    <header className={`nav nav--${open ? "dark" : tone} ${solid && !open ? "nav--solid" : ""}`}>
+      <a className="nav__logo" href="#top" onClick={() => setOpen(false)}>Ahmed Ageib</a>
+      <nav className="nav__links" aria-label={en ? "Sections" : "الأقسام"}>
+        {LINKS.map(([id, e, a]) => <a key={id} href={`#${id}`}>{en ? e : a}</a>)}
+      </nav>
+      <div className="nav__end">
+        <button type="button" className="nav__lang" onClick={toggleLanguage} lang={en ? "ar" : "en"} aria-label={en ? "التبديل إلى العربية" : "Switch to English"}>
+          {en ? "عربي" : "EN"}
+        </button>
+        <a className="nav__contact" href="#contact" onClick={() => setOpen(false)}>{en ? "Contact" : "تواصل"}</a>
+        <button type="button" className="nav__menu" aria-expanded={open} aria-label={en ? "Menu" : "القائمة"} onClick={() => setOpen(!open)}>
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
-    </nav>
+      {open && (
+        <nav className="nav__sheet" aria-label={en ? "Sections" : "الأقسام"}>
+          {LINKS.map(([id, e, a]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{en ? e : a}</a>)}
+        </nav>
+      )}
+    </header>
   );
 }
