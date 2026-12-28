@@ -69,6 +69,7 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
         if (gone) return made.dispose();
         made.setMode(latestMode.current);
         s = stage.current = made;
+        size();
         cv.style.opacity = "1";
       } catch (e) {
         made?.dispose();
@@ -86,7 +87,17 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
       n.style.visibility = o < 0.02 ? "hidden" : "visible";
       n.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
     };
-    const size = () => s?.resize(cv.clientWidth, cv.clientHeight);
+    // Text that is not centred beside the laptop is stacked with it, so tell the laptop which space is left.
+    const stacked = (n: HTMLElement | null) => !!n && getComputedStyle(n).translate === "none";
+    const size = () => {
+      if (!s) return;
+      const { intro, panel, mode: toggle } = part.current, h = cv.clientHeight;
+      s.resize(cv.clientWidth, h);
+      s.setBands(
+        stacked(intro) ? { top: intro!.offsetTop + intro!.offsetHeight + 20, bottom: (toggle?.offsetHeight ? toggle.offsetTop : h) - 20 } : null,
+        stacked(panel) ? { top: 76, bottom: panel!.offsetTop - 16 } : null,
+      );
+    };
     const where = () => {
       const r = el.getBoundingClientRect();
       return clamp01(-r.top / Math.max(1, r.height - innerHeight));
@@ -118,7 +129,7 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = performance.now(); });
     io.observe(el);
     const ro = new ResizeObserver(size);
-    ro.observe(cv);
+    [cv, part.current.intro, part.current.panel].forEach((n) => n && ro.observe(n));
     const move = (e: PointerEvent) => s?.setPointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
     addEventListener("pointermove", move, { passive: true });
     return () => {

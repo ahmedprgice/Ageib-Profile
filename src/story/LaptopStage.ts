@@ -24,6 +24,12 @@ function slab(w: number, h: number, r: number, t: number, bevel: number) {
 const TILT = 0.24, HINGE = new THREE.Vector3(0, 0.03, -1.03);
 const SCREEN_W = 3.04, SCREEN_H = 1.71, SCREEN_Y = 1.0;
 const FACE = new THREE.Vector3(0, SCREEN_Y, 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), -TILT).add(HINGE);
+/** Outer corners of the laptop, used to fit it into a space on the page */
+const CORNERS = [-1.6, 1.6].flatMap((x) => [
+  ...[-1.06, 1.06].flatMap((z) => [new THREE.Vector3(x, -0.12, z), new THREE.Vector3(x, 0.03, z)]),
+  new THREE.Vector3(x, SCREEN_Y + 0.94, 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), -TILT).add(HINGE),
+]);
+const MIDDLE = new THREE.Vector3(0, 0.6, -0.25);
 const FOV = 35, TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
 const KEYS: [string, number][][] = [
@@ -36,6 +42,10 @@ const KEYS: [string, number][][] = [
 
 /** Where the camera sits: angles and distance around a target, and where that target lands on the page */
 type Pose = { az: number; el: number; dist: number; at: THREE.Vector3; sx: number; sy: number };
+
+/** A band of the page, in pixels from its top, that the laptop has to itself. Null when it sits beside the text. */
+export type Band = { top: number; bottom: number } | null;
+type Fit = { dist: number; sx: number; sy: number };
 
 export type StageOptions = { canvas: HTMLCanvasElement; product: string; still: boolean; mode: Mode };
 
@@ -55,6 +65,7 @@ export class LaptopStage {
   private w = 1; private h = 1; private quality = 1;
   private spent = 0; private frames = 0; private before = 0; private settled = false;
   private mode: Mode; private still: boolean;
+  private heroFit: Fit | null = null; private endFit: Fit | null = null;
 
   constructor({ canvas, product, still, mode }: StageOptions) {
     this.still = still; this.mode = mode;
@@ -151,6 +162,28 @@ export class LaptopStage {
     this.renderer.setSize(w, h, false);
   }
 
+  /** Where the page has room for the laptop: under the summary at the start, above the details at the end. */
+  setBands(hero: Band, end: Band) {
+    this.heroFit = hero && this.fitTo(hero, -0.36, 0.34);
+    this.endFit = end && this.fitTo(end, -0.3, 0.24);
+  }
+
+  /** Distance and offset that put the whole laptop inside a band, seen from the given angle. */
+  private fitTo({ top, bottom }: { top: number; bottom: number }, az: number, el: number): Fit {
+    const { w, h } = this, cam = new THREE.PerspectiveCamera(FOV, w / h, 0.05, 80), v = new THREE.Vector3();
+    // On very short screens keep a readable size and let the laptop run off the bottom edge.
+    const roomW = w * 0.86, roomH = Math.max(bottom - top, Math.min(w * 0.42, 260));
+    let dist = 8, box = { x0: 0, x1: 0, y0: 0, y1: 0 };
+    for (let i = 0; i < 8; i++) {
+      cam.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist).add(MIDDLE);
+      cam.lookAt(MIDDLE); cam.updateMatrixWorld();
+      const at = CORNERS.map((c) => v.copy(c).project(cam).clone());
+      box = { x0: Math.min(...at.map((c) => c.x)), x1: Math.max(...at.map((c) => c.x)), y0: Math.min(...at.map((c) => c.y)), y1: Math.max(...at.map((c) => c.y)) };
+      dist = Math.max(3.4, dist * Math.max(((box.x1 - box.x0) * w) / 2 / roomW, ((box.y1 - box.y0) * h) / 2 / roomH));
+    }
+    return { dist, sx: -(box.x0 + box.x1) / 2, sy: 1 - (2 * top + roomH) / h - (box.y0 + box.y1) / 2 };
+  }
+
   /** p is the story position, 0 to 1. time is in seconds. */
   render(p: number, time: number, dt: number) {
     const { still, w, h } = this, t = still ? 0 : time, aspect = w / h, u = this.screenU;
@@ -174,13 +207,12 @@ export class LaptopStage {
     u.uShip.value = clamp01((p - 0.5) / 0.22);
 
     // ---- camera: beside the summary, into the code, back out to the finished product
-    const tall = clamp01((1.25 - aspect) / 0.7), narrow = w < 820;
+    const tall = clamp01((1.25 - aspect) / 0.7);
     const fit = (share: number) => Math.max(3.3 / (2 * TAN * aspect * share), 4.6);
-    const middle = new THREE.Vector3(0, 0.6, -0.25);
     const sway = still ? 0 : Math.sin(t * 0.35) * 0.05;
     const hero: Pose = {
-      az: mix(-0.5, -0.36, tall) + sway + this.look.x * 0.12, el: 0.34 - this.look.y * 0.07,
-      dist: fit(mix(0.4, 0.8, tall)), at: middle, sx: mix(0.47, 0, tall), sy: mix(-0.06, -0.66, tall),
+      az: (this.heroFit ? -0.36 : -0.5) + sway + this.look.x * 0.12, el: 0.34 - this.look.y * 0.07, at: MIDDLE,
+      ...(this.heroFit ?? { dist: fit(0.4), sx: 0.47, sy: -0.06 }),
     };
     const d = mix(1.4, 2.35, tall), hw = d * TAN * aspect, room = Math.max(0, SCREEN_W / 2 - hw - 0.02);
     const code: Pose = {
@@ -188,8 +220,8 @@ export class LaptopStage {
       at: FACE.clone().add(new THREE.Vector3(-Math.min(room, mix(0.62, 1.05, tall)), mix(0.24, 0, tall), 0)), sx: 0, sy: 0,
     };
     const end: Pose = {
-      az: -0.3 + sway * 0.6 + this.look.x * 0.08, el: 0.24 - this.look.y * 0.05,
-      dist: fit(narrow ? 0.8 : 0.42), at: middle, sx: narrow ? 0 : 0.4, sy: narrow ? 0.42 : 0,
+      az: -0.3 + sway * 0.6 + this.look.x * 0.08, el: 0.24 - this.look.y * 0.05, at: MIDDLE,
+      ...(this.endFit ?? { dist: fit(0.42), sx: 0.4, sy: 0 }),
     };
     const into = ramp(p, 0.07, 0.34), out = ramp(p, 0.5, 0.76);
     const [a, b, k] = out > 0 ? [code, end, out] : [hero, code, into];
